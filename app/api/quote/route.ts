@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
     {
       ok: true,
       message:
-        "Thank you — your request is with our merchandising team. Expect a reply within one working day.",
+        "Thank you. Your request has been sent to our merchandising team.",
     },
     200,
   );

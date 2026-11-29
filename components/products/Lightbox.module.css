@@ -1,4 +1,4 @@
-/* Full-screen sample viewer. Opened from a swatch on the product board. */
+/* Product lightbox. Opened directly from any catalogue card. */
 
 .backdrop {
   position: fixed;
@@ -6,23 +6,26 @@
   z-index: 200;
   display: grid;
   place-items: center;
-  padding: clamp(12px, 3vw, 40px);
-  background: color-mix(in oklab, var(--ink) 88%, transparent);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: fade 220ms var(--out) both;
+  padding: clamp(12px, 3vw, 36px);
+  background: color-mix(in oklab, var(--ink) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fade 200ms var(--out) both;
 }
 
 .panel {
   position: relative;
-  width: min(1120px, 100%);
-  max-height: 100%;
-  background: var(--paper);
-  border-radius: var(--r-lg);
+  width: min(1020px, 100%);
+  max-height: min(740px, calc(100dvh - 32px));
+  background: var(--surface);
+  border-radius: var(--r-md);
+  box-shadow:
+    0 24px 72px rgba(20, 22, 26, 0.34),
+    0 0 0 1px rgba(20, 22, 26, 0.08);
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
-  animation: lift 280ms var(--out) both;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  animation: lift 260ms var(--out) both;
 }
 
 @keyframes fade {
@@ -30,6 +33,7 @@
     opacity: 0;
   }
 }
+
 @keyframes lift {
   from {
     opacity: 0;
@@ -39,148 +43,148 @@
 }
 
 /* --------------------------------------------------------------------------
-   Stage
+   Image stage
 -------------------------------------------------------------------------- */
 .stage {
   position: relative;
-  background: var(--sunken);
+  min-height: min(58vh, 540px);
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: min(62vh, 620px);
+  background: var(--sunken);
 }
+
 .shot {
   position: absolute;
-  inset: 0;
+  inset: 20px;
+  background: transparent;
 }
-/* Beats the global `.ph img { object-fit: cover }` — a swatch must be shown
-   whole, never cropped. */
+
+/* Show product image whole, never cropped. */
 .stage .shot :global(img) {
   object-fit: contain;
 }
-/* The stage supplies the surround, so the frame's hairline would double up. */
+
 .shot::after {
   display: none;
 }
+
 .stageEmpty {
-  font: 500 11px/1.6 var(--mono);
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   padding: 32px;
+  text-align: center;
+  color: var(--muted);
 }
 
-/* Frame-to-frame arrows for the images belonging to one product. */
-.frames {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  z-index: 2;
+.stageEmptyIcon {
+  font-size: 28px;
+  opacity: 0.55;
 }
-.frameDot {
-  width: 30px;
-  height: 4px;
-  border-radius: 999px;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  background: color-mix(in oklab, var(--ink) 24%, transparent);
-  transition-property: background-color;
-  transition-duration: 200ms;
-}
-.frameDot[aria-current="true"] {
-  background: var(--a600);
+
+.stageEmpty p {
+  margin: 0;
+  font: 500 12px/1.6 var(--mono);
+  letter-spacing: 0.04em;
 }
 
 /* --------------------------------------------------------------------------
-   Info
+   Info column
 -------------------------------------------------------------------------- */
 .info {
-  padding: clamp(26px, 3vw, 40px);
+  padding: clamp(24px, 3vw, 36px);
+  padding-top: clamp(28px, 3.2vw, 40px);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 24px;
   overflow-y: auto;
   background: var(--surface);
+  border-left: 1px solid var(--hair);
+  min-height: 0;
 }
 
-.eyebrow {
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.08em;
+.infoTop {
+  padding-right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.taxonomy {
+  margin: 0;
+  font: 500 11.5px/1.4 var(--mono);
   color: var(--a600);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin: 0;
+  gap: 6px;
 }
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 0;
-  border-top: 1.5px dashed currentColor;
-  flex: none;
+
+.taxSep {
+  color: var(--muted);
 }
 
 .name {
   margin: 0;
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.1;
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
   text-wrap: balance;
 }
 
-.desc {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.62;
-  color: var(--graphite);
-  text-wrap: pretty;
-}
-
-.specs {
-  margin: 0;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0;
-  border-top: 1.5px dashed var(--hair-strong);
-}
-.specs > div {
-  display: contents;
-}
-.specs dt,
-.specs dd {
-  margin: 0;
-  padding: 11px 0;
-  border-bottom: 1.5px dashed var(--hair-strong);
-  font-size: 13.5px;
-}
-.specs dt {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  padding-right: 20px;
-  white-space: nowrap;
-}
-.specs dd {
-  color: var(--ink);
-  text-align: right;
-  font-weight: 500;
-}
-
-.meta {
+.actions {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quoteBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+.productNav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
+
+.productNavBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hair-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease),
+    scale 150ms var(--ease);
+}
+
+.productNavBtn:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.productNavBtn:active {
+  scale: 0.96;
+}
+
 .counter {
   font: 500 12px/1 var(--mono);
   color: var(--muted);
@@ -188,99 +192,38 @@
 }
 
 /* --------------------------------------------------------------------------
-   Controls
+   Close control
 -------------------------------------------------------------------------- */
 .close {
   position: absolute;
   top: 14px;
   right: 14px;
-  z-index: 5;
-  width: 40px;
-  height: 40px;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
-  border: 0;
+  border: 1px solid var(--hair-strong);
   cursor: pointer;
-  background: color-mix(in oklab, var(--paper) 86%, transparent);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 0 0 1px rgba(20, 22, 26, 0.09);
   display: grid;
   place-items: center;
   color: var(--ink);
-  transition-property: background-color, scale;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease);
-}
-.close:hover {
-  background: var(--paper);
-}
-.close:active {
-  scale: 0.94;
-}
-.close::before,
-.close::after {
-  content: "";
-  position: absolute;
-  width: 15px;
-  height: 1.5px;
-  background: currentColor;
-  border-radius: 2px;
-}
-.close::before {
-  rotate: 45deg;
-}
-.close::after {
-  rotate: -45deg;
+  font-size: 18px;
+  transition:
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease),
+    scale 150ms var(--ease);
 }
 
-.step {
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-  z-index: 4;
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  border: 0;
-  cursor: pointer;
-  background: color-mix(in oklab, var(--paper) 86%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 0 0 1px rgba(20, 22, 26, 0.09);
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  transition-property: background-color, scale;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease);
+.close:hover {
+  background: var(--surface);
+  border-color: var(--ink);
 }
-.step:hover {
-  background: var(--paper);
-}
-.step:active {
+
+.close:active {
   scale: 0.94;
-}
-.prev {
-  left: 14px;
-}
-.next {
-  right: 14px;
-}
-/* CSS chevron: no icon font, no SVG request. */
-.step::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
-}
-.prev::before {
-  rotate: -135deg;
-  translate: 2px 0;
-}
-.next::before {
-  rotate: 45deg;
-  translate: -2px 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -290,20 +233,22 @@
   .panel {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
-    max-height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 20px);
   }
+
   .stage {
-    min-height: 44vh;
+    min-height: 40vh;
   }
+
   .info {
-    padding: 22px 20px 24px;
+    border-left: 0;
+    border-top: 1px solid var(--hair);
+    padding: 20px;
+    gap: 18px;
   }
-  .step {
-    width: 40px;
-    height: 40px;
-  }
+
   .name {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
 }
 

@@ -51,7 +51,7 @@ export function Nav() {
     <>
       <div className={styles.shell} ref={shellRef} data-hidden="false">
         <nav className={styles.nav} aria-label="Primary">
-          <Logo variant="full" tone="black" priority />
+          <Logo variant="full" tone="color" priority />
           <ul className={styles.links}>
             {primaryNav.map((item) => (
               <li key={item.href}>
@@ -81,7 +81,7 @@ export function Nav() {
       {menuOpen ? (
         <div className={styles.drawer} id="mobile-menu">
           <div className={styles.drawerTop}>
-            <Logo variant="full" tone="black" />
+            <Logo variant="full" tone="color" />
             <button
               className="btn btn-ghost"
               type="button"

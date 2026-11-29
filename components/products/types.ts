@@ -1,13 +1,13 @@
-import type { MediaRef, SpecField } from "@/content/types";
+import type { MediaRef } from "@/content/types";
 
-/** One swatch on the product board, flattened out of its category. */
+/** One product item flattened for the catalogue grid and lightbox viewer. */
 export interface GalleryItem {
-  /** Unique across the line: `<category slug>/<item slug>`. */
+  /** Unique across the catalogue: `<line slug>/<category slug>/<item slug>`. */
   readonly key: string;
+  readonly lineSlug?: string;
+  readonly lineName?: string;
   readonly categorySlug: string;
   readonly categoryName: string;
   readonly name: string;
-  readonly description?: string;
-  readonly images: readonly MediaRef[];
-  readonly specs?: readonly SpecField[];
+  readonly image?: MediaRef;
 }

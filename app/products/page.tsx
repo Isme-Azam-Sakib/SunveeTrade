@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageShell } from "@/components/layout/PageShell";
+import { Arrow } from "@/components/ui/Arrow";
 import { Media } from "@/components/ui/Media";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { productLines } from "@/content/products";
@@ -34,29 +35,44 @@ export default function ProductsIndexPage() {
       </section>
 
       <section
-        className="wrap"
-        style={{ paddingBottom: "clamp(96px,11vw,150px)" }}
+        className={`wrap ${styles.catalogueSection}`}
+        aria-label="Product lines"
       >
         <div className={styles.grid}>
-          {productLines.map((line, i) => (
-            <Link
-              href={`/products/${line.slug}`}
-              className={styles.card}
-              key={line.slug}
-              data-rise
-              style={{ "--i": i % 3 } as React.CSSProperties}
-            >
-              <Media
-                media={line.cover}
-                sizes="(max-width: 720px) 100vw, (max-width: 1080px) 50vw, 33vw"
-                imgClassName={styles.cardImg}
-              />
-              <div>
-                <h2>{line.name}</h2>
-                <p>{line.tagline}</p>
-              </div>
-            </Link>
-          ))}
+          {productLines.map((line, i) => {
+            const productCount = line.categories.reduce(
+              (sum, category) => sum + category.items.length,
+              0,
+            );
+            return (
+              <Link
+                href={`/products/${line.slug}`}
+                className={styles.card}
+                key={line.slug}
+                data-rise
+                style={{ "--i": i % 3 } as React.CSSProperties}
+              >
+                <Media
+                  media={line.cover}
+                  sizes="(max-width: 720px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                  imgClassName={styles.cardImg}
+                  priority={i < 3}
+                />
+                <div className={styles.cardContent}>
+                  <p className={styles.cardMeta}>
+                    {productCount} {productCount === 1 ? "product" : "products"}{" "}
+                    / {line.categories.length}{" "}
+                    {line.categories.length === 1 ? "category" : "categories"}
+                  </p>
+                  <h2>{line.name}</h2>
+                  <p className={styles.cardTagline}>{line.tagline}</p>
+                  <span className={styles.cardCta}>
+                    Browse catalogue <Arrow />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
       <ScrollReveal />

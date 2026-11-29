@@ -1,8 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
+import { Arrow } from "@/components/ui/Arrow";
+import { Icon } from "@/components/ui/Icon";
 import { Media } from "@/components/ui/Media";
 
 import styles from "./Lightbox.module.css";
@@ -21,25 +24,16 @@ const FOCUSABLE =
 export function Lightbox({ items, index, onIndexChange, onClose }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [frame, setFrame] = useState(0);
-  const [shownIndex, setShownIndex] = useState(index);
 
   const item = items[index];
   const total = items.length;
-
-  /* A different product always opens on its first frame. Adjusted during
-     render rather than in an effect, so there is no second paint. */
-  if (shownIndex !== index) {
-    setShownIndex(index);
-    setFrame(0);
-  }
 
   const step = useCallback(
     (delta: number) => onIndexChange((index + delta + total) % total),
     [index, total, onIndexChange],
   );
 
-  /* Keyboard: Esc closes, arrows walk the board, Tab stays inside the panel. */
+  /* Keyboard: Esc closes, arrows walk the catalogue, Tab stays inside the panel. */
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -47,12 +41,12 @@ export function Lightbox({ items, index, onIndexChange, onClose }: Props) {
         onClose();
         return;
       }
-      if (event.key === "ArrowLeft") {
+      if (event.key === "ArrowLeft" && total > 1) {
         event.preventDefault();
         step(-1);
         return;
       }
-      if (event.key === "ArrowRight") {
+      if (event.key === "ArrowRight" && total > 1) {
         event.preventDefault();
         step(1);
         return;
@@ -79,7 +73,7 @@ export function Lightbox({ items, index, onIndexChange, onClose }: Props) {
 
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose, step]);
+  }, [onClose, step, total]);
 
   /* Hold the page still, and keep its width so the layout cannot jump. */
   useEffect(() => {
@@ -96,19 +90,15 @@ export function Lightbox({ items, index, onIndexChange, onClose }: Props) {
     };
   }, []);
 
-  /* Send focus in on open, and hand it back to the swatch on close. */
+  /* Send focus in on open, and hand it back to the card on close. */
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     return () => opener?.focus?.();
   }, []);
 
-  /* Only ever rendered from a click, so `document` exists; the guard is for
-     the server pass, where this component is never reached. */
   if (typeof document === "undefined" || !item) return null;
 
-  const images = item.images;
-  const shot = images[frame];
   const titleId = "lightbox-title";
 
   return createPortal(
@@ -126,90 +116,88 @@ export function Lightbox({ items, index, onIndexChange, onClose }: Props) {
         ref={panelRef}
       >
         <div className={styles.stage}>
-          {shot ? (
+          {item.image ? (
             <Media
-              media={shot}
+              media={item.image}
               className={styles.shot}
-              sizes="(max-width: 900px) 100vw, 60vw"
+              sizes="(max-width: 900px) 100vw, 58vw"
               priority
             />
           ) : (
-            <p className={styles.stageEmpty}>
-              Photography on request
-              <br />
-              Sample available
-            </p>
-          )}
-
-          {images.length > 1 ? (
-            <div className={styles.frames}>
-              {images.map((image, i) => (
-                <button
-                  key={image.key}
-                  type="button"
-                  className={styles.frameDot}
-                  aria-current={i === frame}
-                  aria-label={`View image ${i + 1} of ${images.length}`}
-                  onClick={() => setFrame(i)}
-                />
-              ))}
+            <div className={styles.stageEmpty}>
+              <Icon name="fi-rr-picture" className={styles.stageEmptyIcon} />
+              <p>Sample on request</p>
             </div>
-          ) : null}
+          )}
         </div>
 
         <div className={styles.info}>
-          <p className={styles.eyebrow}>{item.categoryName}</p>
-          <h2 className={styles.name} id={titleId}>
-            {item.name}
-          </h2>
+          <div className={styles.infoTop}>
+            <p className={styles.taxonomy}>
+              {item.lineName ? (
+                <>
+                  <span>{item.lineName}</span>
+                  <span className={styles.taxSep} aria-hidden="true">
+                    /
+                  </span>
+                </>
+              ) : null}
+              <span>{item.categoryName}</span>
+            </p>
+            <h2 className={styles.name} id={titleId}>
+              {item.name}
+            </h2>
+          </div>
 
-          {item.description ? (
-            <p className={styles.desc}>{item.description}</p>
-          ) : null}
+          <div className={styles.actions}>
+            <Link
+              href="/#contact"
+              className={`btn btn-primary ${styles.quoteBtn}`}
+              onClick={onClose}
+            >
+              Request a quote <Arrow />
+            </Link>
 
-          {item.specs?.length ? (
-            <dl className={styles.specs}>
-              {item.specs.map((spec) => (
-                <div key={spec.label}>
-                  <dt>{spec.label}</dt>
-                  <dd>{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-
-          <div className={styles.meta}>
-            <span className={styles.counter}>
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(total).padStart(2, "0")}
-            </span>
+            {total > 1 ? (
+              <div className={styles.productNav}>
+                <button
+                  type="button"
+                  className={styles.productNavBtn}
+                  onClick={() => step(-1)}
+                  aria-label="Previous product"
+                >
+                  <Icon name="fi-rr-angle-left" />
+                  <span>Prev</span>
+                </button>
+                <span className={styles.counter}>
+                  {String(index + 1).padStart(2, "0")} /{" "}
+                  {String(total).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  className={styles.productNavBtn}
+                  onClick={() => step(1)}
+                  aria-label="Next product"
+                >
+                  <span>Next</span>
+                  <Icon name="fi-rr-angle-right" />
+                </button>
+              </div>
+            ) : (
+              <span className={styles.counter}>01 / 01</span>
+            )}
           </div>
         </div>
-
-        {total > 1 ? (
-          <>
-            <button
-              type="button"
-              className={`${styles.step} ${styles.prev}`}
-              onClick={() => step(-1)}
-              aria-label="Previous product"
-            />
-            <button
-              type="button"
-              className={`${styles.step} ${styles.next}`}
-              onClick={() => step(1)}
-              aria-label="Next product"
-            />
-          </>
-        ) : null}
 
         <button
           type="button"
           className={styles.close}
           onClick={onClose}
-          aria-label="Close"
+          aria-label="Close product viewer"
           ref={closeRef}
-        />
+        >
+          <Icon name="fi-rr-cross-small" />
+        </button>
       </div>
     </div>,
     document.body,

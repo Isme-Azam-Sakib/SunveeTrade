@@ -211,8 +211,7 @@ export function QuoteForm() {
             {sending ? "Sending…" : "Send request"} <Arrow />
           </button>
           <p className={styles.note}>
-            Goes straight to our merchandising team. We reply within one working
-            day.
+            Goes straight to our merchandising team.
           </p>
         </div>
 

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { PageShell } from "@/components/layout/PageShell";
-import { CategoryJumpNav } from "@/components/products/CategoryJumpNav";
-import { CoverParallax } from "@/components/products/CoverParallax";
-import { LineGallery } from "@/components/products/LineGallery";
-import { Media } from "@/components/ui/Media";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ProductCatalogue } from "@/components/products/ProductCatalogue";
 import { StitchLink } from "@/components/ui/StitchLink";
 import { getProductLine, productLines } from "@/content/products";
 
@@ -58,59 +55,42 @@ export default async function ProductLinePage(
   return (
     <PageShell>
       <section className={`wrap ${styles.head}`}>
-        <p className={styles.crumbs}>
-          <Link href="/">Home</Link> / <Link href="/products">Products</Link> /{" "}
-          {line.name}
-        </p>
-        <h1 className={styles.title}>{line.name}</h1>
-        <p className="lede">{line.intro}</p>
+        <div className={styles.headRow}>
+          <div>
+            <p className={styles.crumbs}>
+              <Link href="/">Home</Link> /{" "}
+              <Link href="/products">Products</Link> / {line.name}
+            </p>
+            <h1 className={styles.title}>{line.name}</h1>
+            <p className="lede">{line.intro}</p>
+          </div>
 
-        <dl className={styles.facts}>
-          <div>
-            <dt>Products</dt>
-            <dd>{String(productCount).padStart(2, "0")}</dd>
-          </div>
-          <div>
-            <dt>Categories</dt>
-            <dd>{String(line.categories.length).padStart(2, "0")}</dd>
-          </div>
-          {line.headlineFigure ? (
+          <dl className={styles.summaryStats}>
             <div>
-              <dt>Capacity</dt>
-              <dd>{line.headlineFigure}</dd>
+              <dt>Products</dt>
+              <dd>{String(productCount).padStart(2, "0")}</dd>
             </div>
-          ) : null}
-        </dl>
+            <div>
+              <dt>Categories</dt>
+              <dd>{String(line.categories.length).padStart(2, "0")}</dd>
+            </div>
+            {line.headlineFigure ? (
+              <div>
+                <dt>Capacity</dt>
+                <dd>{line.headlineFigure}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </div>
       </section>
 
-      <div className="wrap">
-        <CoverParallax className={styles.cover}>
-          <Media
-            as="figure"
-            media={line.banner ?? line.cover}
-            className={styles.coverFrame}
-            imgClassName={styles.coverImg}
-            sizes="(max-width: 1220px) 100vw, 1180px"
-            priority
-          />
-        </CoverParallax>
-
-        <CategoryJumpNav
-          categories={line.categories}
-          lineName={line.name}
-        />
-      </div>
-
       <section
-        className="wrap"
-        style={{ paddingBottom: "clamp(96px,11vw,150px)" }}
+        className={`wrap ${styles.catalogueSection}`}
         aria-label={`${line.name} catalogue`}
       >
-        <LineGallery
-          categories={line.categories}
-          lineName={line.name}
-          showDescription={line.slug !== "rhinestones-studs"}
-        />
+        <Suspense fallback={<div className={styles.loadingFallback} />}>
+          <ProductCatalogue lines={[line]} lockedLineSlug={line.slug} syncUrl />
+        </Suspense>
 
         <p className={styles.close}>
           <StitchLink href="/#contact">
@@ -118,7 +98,6 @@ export default async function ProductLinePage(
           </StitchLink>
         </p>
       </section>
-      <ScrollReveal />
     </PageShell>
   );
 }
