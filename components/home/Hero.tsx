@@ -13,8 +13,8 @@ import { clamp, prefersReducedMotion } from "@/lib/scroll-frame";
 import styles from "./Hero.module.css";
 
 const HERO_IMAGE = {
-  key: "home/hero-jacquard-loom.webp",
-  alt: "Operator working at a jacquard needle loom threaded with orange yarn",
+  key: "home/hero-brand-transfer.webp",
+  alt: "Worker applying transfer film to a green sheet printed with rows of the GUESS logo",
 };
 const DETAIL_IMAGE = {
   key: "home/hero-rhinestone-setting.webp",

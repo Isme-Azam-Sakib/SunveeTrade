@@ -1,4 +1,4 @@
-/* A hairline grid of buyer logos. Greyed until hovered. */
+/* A hairline grid of buyer logos. Full color; grow on hover. */
 .wall {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -21,15 +21,12 @@
   max-width: 78%;
   max-height: 70px;
   object-fit: contain;
-  opacity: 0.55;
-  filter: grayscale(1);
-  transition-property: opacity, filter, transform;
+  opacity: 1;
+  transition-property: transform;
   transition-duration: 300ms;
   transition-timing-function: var(--spring);
 }
 .wall div:hover .logo {
-  opacity: 1;
-  filter: none;
   transform: scale(1.05);
 }
 

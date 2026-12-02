@@ -1,6 +1,6 @@
+import { MachineGallery } from "@/components/capabilities/MachineGallery";
 import { Counter } from "@/components/ui/Counter";
-import { Media } from "@/components/ui/Media";
-import { aboutImages, machinery, siteFacts } from "@/content/about";
+import { machinery, siteFacts } from "@/content/about";
 import { productionUnits } from "@/content/site";
 
 import styles from "./AboutPage.module.css";
@@ -39,26 +39,7 @@ export function Machinery() {
           ))}
         </div>
 
-        <div className={styles.machMosaic}>
-          <Media
-            media={aboutImages.machineA}
-            sizes="(max-width: 720px) 100vw, 40vw"
-            className={styles.m1}
-            imgClassName={styles.zoom}
-          />
-          <Media
-            media={aboutImages.machineB}
-            sizes="(max-width: 720px) 50vw, 30vw"
-            className={styles.m2}
-            imgClassName={styles.zoom}
-          />
-          <Media
-            media={aboutImages.machineC}
-            sizes="(max-width: 720px) 50vw, 30vw"
-            className={styles.m3}
-            imgClassName={styles.zoom}
-          />
-        </div>
+        <MachineGallery />
 
         <div className={styles.machGrid}>
           <div>
