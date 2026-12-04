@@ -21,8 +21,8 @@ export const aboutImages = {
     alt: "Operator pressing finished tape at an ironing table",
   },
   mission: {
-    key: "about/mission-handshake.webp",
-    alt: "Sunvee managers shaking hands with a visitor on the factory floor",
+    key: "about/mission-floor.webp",
+    alt: "Sunvee team finishing lace and trims across worktables on the factory floor",
   },
   management: {
     key: "about/management-desk.webp",
@@ -50,7 +50,7 @@ export const aboutFacts = [
   { label: "Established", value: "2024" },
   { label: "Based in", value: "Gazipur, Bangladesh" },
   { label: "Orientation", value: "100% export" },
-  { label: "Certified", value: "ISO 9001:2015" },
+  { label: "Certified", value: "ISO 9001 · OEKO-TEX 100" },
 ] as const;
 
 export const aboutIndex = [
@@ -173,7 +173,7 @@ export const siteFacts: readonly (
 
 export const conduct: readonly string[] = [
   "Child labour is strictly prohibited.",
-  "Local labour law is upheld.",
+  "Labour law is upheld.",
   "Pure drinking water for all.",
   "Equal employment opportunity and non-discrimination.",
   "First aid and medical care.",

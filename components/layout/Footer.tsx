@@ -34,34 +34,22 @@ const COMPANY_LINKS = [
 export function Footer() {
   const closeRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
-  const bleedRef = useRef<HTMLParagraphElement>(null);
 
   useScrollFrame(({ vh }) => {
     const close = closeRef.current;
-    if (close) {
-      const rect = close.getBoundingClientRect();
-      if (rect.top < vh * 1.1 && rect.top > -vh) {
-        const progress = map(vh - rect.top, 0, vh * 0.85);
-        close.style.setProperty(
-          "--r",
-          `${(6 + 144 * easeInOutCubic(progress)).toFixed(2)}%`,
-        );
-        bgRef.current?.style.setProperty(
-          "--s",
-          (1.2 - 0.2 * progress).toFixed(4),
-        );
-      }
-    }
+    if (!close) return;
 
-    const bleed = bleedRef.current;
-    if (bleed) {
-      const rect = bleed.getBoundingClientRect();
-      if (rect.top < vh) {
-        bleed.style.setProperty(
-          "--by",
-          `${(30 * (1 - map(vh - rect.top, 0, rect.height * 1.2))).toFixed(2)}%`,
-        );
-      }
+    const rect = close.getBoundingClientRect();
+    if (rect.top < vh * 1.1 && rect.top > -vh) {
+      const progress = map(vh - rect.top, 0, vh * 0.85);
+      close.style.setProperty(
+        "--r",
+        `${(6 + 144 * easeInOutCubic(progress)).toFixed(2)}%`,
+      );
+      bgRef.current?.style.setProperty(
+        "--s",
+        (1.2 - 0.2 * progress).toFixed(4),
+      );
     }
   });
 
@@ -180,15 +168,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {company.name}. All rights
             reserved.
           </span>
-          <nav aria-label="Legal">
-            <Link href="/privacy">Privacy policy</Link>
-            <Link href="/terms">Terms of use</Link>
-          </nav>
         </div>
-
-        <p className={styles.bleed} ref={bleedRef} aria-hidden="true">
-          {company.shortName}
-        </p>
       </footer>
     </section>
   );

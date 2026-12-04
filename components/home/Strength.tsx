@@ -80,6 +80,9 @@ export function Strength() {
                   onClick={() => goTo(i)}
                   aria-current={i === active}
                 >
+                  {system.icon ? (
+                    <Icon name={system.icon} className={styles.navIcon} />
+                  ) : null}
                   {system.title}
                 </button>
               </li>

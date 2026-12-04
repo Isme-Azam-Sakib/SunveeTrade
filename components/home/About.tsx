@@ -206,8 +206,10 @@ export function About() {
 
           <div className={styles.side} data-rise>
             <p>
-              Elastics, lingerie trims, embossed ribbons, moulded cups,
-              rhinestones and packaging tape are made under one roof. Our
+              <strong>Elastics</strong>, <strong>Lingerie Trims</strong>,{" "}
+              <strong>Embossed Ribbons</strong>, <strong>Moulded Cups</strong>,{" "}
+              <strong>Rhinestones</strong> and{" "}
+              <strong>Packaging Tape</strong> are made under one roof. Our
               management board, engineers and QA teams keep every consignment to
               the buyer&rsquo;s terms, deadline included.
             </p>

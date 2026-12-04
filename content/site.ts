@@ -183,7 +183,7 @@ export const sustainabilityPillars: readonly SustainabilityPillar[] = [
     name: "Place",
     icon: "fi-rr-map-marker",
     description:
-      "Fire safety, pure drinking water for everyone and local labour law upheld across our Gazipur factory.",
+      "Fire safety, pure drinking water for everyone and labour law upheld across our Gazipur factory.",
     tags: ["Fire safety", "Pure water", "Labour law"],
     image: { key: "sustainability/place-safety-signage.webp", alt: "" },
   },

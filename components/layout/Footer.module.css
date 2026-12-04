@@ -1,7 +1,7 @@
 /* The closing panel opens like an eyelet punched through the page: a circular
    clip-path that widens as the section scrolls in. */
 .close {
-  background: var(--ink);
+  background: #07080a;
   color: #fff;
   position: relative;
   overflow: hidden;
@@ -29,9 +29,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    var(--ink) 0%,
-    rgba(20, 22, 26, 0.4) 40%,
-    var(--ink) 100%
+    #07080a 0%,
+    rgba(7, 8, 10, 0.45) 40%,
+    #07080a 100%
   );
 }
 
@@ -62,7 +62,7 @@
 }
 
 .foot {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding-top: 72px;
 }
 .footGrid {
@@ -71,10 +71,10 @@
   gap: 40px;
 }
 .foot h4 {
-  margin: 0 0 18px;
-  font: 500 11px/1 var(--mono);
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.45);
+  margin: 0 0 20px;
+  font: 700 clamp(1.05rem, 1.4vw, 1.25rem) / 1.15 var(--sans);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
   text-transform: uppercase;
 }
 .foot ul {
@@ -135,33 +135,13 @@
 }
 
 .bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
   margin-top: 72px;
   padding: 24px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
-}
-.bottom nav {
-  display: flex;
-  gap: 24px;
-}
-
-/* Oversized outlined wordmark bleeding off the bottom of the page. */
-.bleed {
-  font-weight: 700;
-  font-size: clamp(6rem, 23vw, 21rem);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  margin: 0 0 -0.12em -0.04em;
-  white-space: nowrap;
-  user-select: none;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
-  translate: 0 var(--by, 30%);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 @media (max-width: 1080px) {
@@ -176,10 +156,6 @@
 @media (max-width: 720px) {
   .footGrid {
     grid-template-columns: 1fr;
-  }
-  .bottom {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 

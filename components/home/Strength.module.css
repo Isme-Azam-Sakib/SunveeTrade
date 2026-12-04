@@ -27,32 +27,34 @@
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 11px 0;
-  font-size: 15px;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--graphite);
+  transition-property: color;
+  transition-duration: 200ms;
+}
+.navIcon {
+  flex: none;
+  font-size: 1.05rem;
   color: var(--muted);
   transition-property: color;
   transition-duration: 200ms;
 }
-/* The dash grows into a solid rule for the card currently in view. */
-.nav button::before {
-  content: "";
-  width: 28px;
-  height: 0;
-  border-top: 1.5px dashed currentColor;
-  transform-origin: left;
-  scale: 0.45 1;
-  transition-property: scale;
-  transition-duration: 400ms;
-  transition-timing-function: var(--out);
-}
 .nav button[aria-current="true"] {
   color: var(--ink);
+  font-weight: 700;
 }
-.nav button[aria-current="true"]::before {
-  scale: 1 1;
-  border-top-style: solid;
-  border-color: var(--a600);
+.nav button[aria-current="true"] .navIcon {
+  color: var(--a600);
+}
+.nav button:hover {
+  color: var(--ink);
+}
+.nav button:hover .navIcon {
+  color: var(--a600);
 }
 .nav button:focus-visible {
   outline: 2px solid var(--a600);
