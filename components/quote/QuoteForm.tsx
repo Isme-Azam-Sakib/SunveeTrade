@@ -210,9 +210,6 @@ export function QuoteForm() {
           <button type="submit" className="btn btn-primary" disabled={sending}>
             {sending ? "Sending…" : "Send request"} <Arrow />
           </button>
-          <p className={styles.note}>
-            Goes straight to our merchandising team.
-          </p>
         </div>
 
         {status.state === "sent" || status.state === "failed" ? (

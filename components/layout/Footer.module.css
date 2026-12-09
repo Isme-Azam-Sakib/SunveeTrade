@@ -77,7 +77,7 @@
   color: rgba(255, 255, 255, 0.92);
   text-transform: uppercase;
 }
-.foot ul {
+.footGrid ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -138,10 +138,25 @@
   margin-top: 72px;
   padding: 24px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.82);
+}
+.social a {
+  width: 40px;
+  height: 40px;
+}
+.social i,
+.social svg {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
 }
 
 @media (max-width: 1080px) {

@@ -1,5 +1,5 @@
 import { px } from "./about";
-import { company, offices } from "./site";
+import { company, companyPhones, offices } from "./site";
 import type { MediaRef } from "./types";
 
 const address = (label: string) =>
@@ -24,13 +24,11 @@ export const contactOffices: readonly ContactOffice[] = [
     role: "Bangladesh, Dhaka",
     address: address("Corporate office"),
     image: {
-      key: "contact/corporate-office.webp",
-      alt: "Sunvee staff member working at an office desk",
+      key: "contact/dhaka-office.webp",
+      alt: "Sunvee staff member working at a computer in the Dhaka corporate office",
     },
     people: [{ name: "Sohag Patwary", role: "Contact person" }],
-    phones: [
-      { label: "+880 17 1304 8045", href: "tel:+8801713048045" },
-    ],
+    phones: [...companyPhones],
     email: company.salesEmail,
   },
   {
@@ -39,8 +37,8 @@ export const contactOffices: readonly ContactOffice[] = [
     role: "Bangladesh, Gazipur",
     address: address("Factory"),
     image: {
-      key: "contact/factory-floor.webp",
-      alt: "Needle loom line on the Gazipur factory floor",
+      key: "contact/gazipur-factory.webp",
+      alt: "Production worktables on the Gazipur factory floor",
     },
   },
   {
@@ -71,6 +69,7 @@ export const channels = [
     value: company.phone,
     href: company.phoneHref,
     icon: "fi-rr-phone-call" as const,
+    lines: companyPhones,
   },
 ] as const;
 

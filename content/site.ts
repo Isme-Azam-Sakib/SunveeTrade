@@ -13,11 +13,65 @@ export const company = {
   description:
     "Garments Accessories Manufacturer, Exporter, Importer, & Supplier",
   established: 2024,
-  phone: "+880 17 1304 8045",
-  phoneHref: "tel:+8801713048045",
+  phone: "+880 13 5237 0240",
+  phoneHref: "tel:+8801352370240",
+  phoneSecondary: "+880 17 1304 8045",
+  phoneSecondaryHref: "tel:+8801713048045",
   email: "sales@sunveeintl.com",
   salesEmail: "sales@sunveeintl.com",
 } as const;
+
+/** All public head-office lines, primary first. */
+export const companyPhones = [
+  { label: company.phone, href: company.phoneHref },
+  { label: company.phoneSecondary, href: company.phoneSecondaryHref },
+] as const;
+
+type SocialIcon = `fi-brands-${string}` | "wechat";
+
+/** Digits only, country code included — shared by WhatsApp / WeChat. */
+const phoneE164 = company.phoneHref.replace(/\D/g, "");
+
+/** Public profiles. Swap hrefs when official pages change. */
+export const socialLinks: readonly {
+  id: string;
+  label: string;
+  href: string;
+  icon: SocialIcon;
+}[] = [
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/sunveeTrade/",
+    icon: "fi-brands-facebook",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: `https://wa.me/${phoneE164}`,
+    icon: "fi-brands-whatsapp",
+  },
+  {
+    id: "wechat",
+    label: `WeChat ${company.phone}`,
+    // Opens the WeChat app on mobile (no public wa.me equivalent).
+    // Chat-by-phone schemes are restricted by WeChat; this still launches the app.
+    href: `weixin://dl/chat?${phoneE164}`,
+    icon: "wechat",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/sunvee-trade-international",
+    icon: "fi-brands-linkedin",
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    href: "https://www.youtube.com/@SunveeTrade",
+    icon: "fi-brands-youtube",
+  },
+];
 
 export const offices: readonly Office[] = [
   {

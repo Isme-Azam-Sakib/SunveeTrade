@@ -9,6 +9,7 @@ import { productLines } from "@/content/products";
 import {
   certificates,
   company,
+  companyPhones,
   companyProfile,
   offices,
 } from "@/content/site";
@@ -17,6 +18,7 @@ import { easeInOutCubic, map } from "@/lib/scroll-frame";
 import { useScrollFrame } from "@/lib/use-scroll-frame";
 
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 import styles from "./Footer.module.css";
 
 const COMPANY_LINKS = [
@@ -156,8 +158,12 @@ export function Footer() {
               </address>
             ))}
             <p className={styles.office}>
-              <a href={company.phoneHref}>{company.phone}</a>
-              <br />
+              {companyPhones.map((phone) => (
+                <span key={phone.href}>
+                  <a href={phone.href}>{phone.label}</a>
+                  <br />
+                </span>
+              ))}
               <a href={`mailto:${company.email}`}>{company.email}</a>
             </p>
           </div>
@@ -168,6 +174,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {company.name}. All rights
             reserved.
           </span>
+          <SocialLinks className={styles.social} />
         </div>
       </footer>
     </section>

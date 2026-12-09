@@ -32,23 +32,45 @@ export function ContactHero() {
       </div>
 
       <ul className={styles.channels}>
-        {channels.map((channel, i) => (
-          <li
-            key={channel.kicker}
-            data-rise
-            style={{ "--i": i } as React.CSSProperties}
-          >
-            <a href={channel.href}>
-              <svg className={styles.stitch} aria-hidden="true">
-                <rect x="0" y="0" width="100%" height="100%" rx="30" />
-              </svg>
-              <Icon name={channel.icon} className={styles.channelIcon} />
-              <small>{channel.kicker}</small>
-              <b>{channel.value}</b>
-              <Arrow />
-            </a>
-          </li>
-        ))}
+        {channels.map((channel, i) => {
+          const lines =
+            "lines" in channel && channel.lines ? channel.lines : null;
+          return (
+            <li
+              key={channel.kicker}
+              data-rise
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              {lines ? (
+                <div className={styles.channelCard}>
+                  <svg className={styles.stitch} aria-hidden="true">
+                    <rect x="0" y="0" width="100%" height="100%" rx="30" />
+                  </svg>
+                  <Icon name={channel.icon} className={styles.channelIcon} />
+                  <small>{channel.kicker}</small>
+                  <div className={styles.channelLines}>
+                    {lines.map((line) => (
+                      <a key={line.href} href={line.href}>
+                        <b>{line.label}</b>
+                      </a>
+                    ))}
+                  </div>
+                  <Arrow />
+                </div>
+              ) : (
+                <a href={channel.href}>
+                  <svg className={styles.stitch} aria-hidden="true">
+                    <rect x="0" y="0" width="100%" height="100%" rx="30" />
+                  </svg>
+                  <Icon name={channel.icon} className={styles.channelIcon} />
+                  <small>{channel.kicker}</small>
+                  <b>{channel.value}</b>
+                  <Arrow />
+                </a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

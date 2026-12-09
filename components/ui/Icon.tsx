@@ -1,11 +1,12 @@
 /**
- * Flaticon Uicons class wrapper. Pass the full class stem, e.g. `fi-rr-envelope`.
+ * Flaticon Uicons class wrapper. Pass the full class stem, e.g. `fi-rr-envelope`
+ * or `fi-brands-facebook`.
  */
 export function Icon({
   name,
   className,
 }: {
-  name: `fi-rr-${string}`;
+  name: `fi-rr-${string}` | `fi-brands-${string}`;
   className?: string;
 }) {
   return (

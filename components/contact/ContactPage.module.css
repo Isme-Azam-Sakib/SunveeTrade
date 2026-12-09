@@ -39,7 +39,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
-.channels a {
+.channels a,
+.channelCard {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -67,11 +68,28 @@
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
+.channelLines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.channelLines a {
+  display: block;
+  padding: 0;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.channelLines a:hover b {
+  color: var(--a600);
+}
 .channels :global(.arr) {
   margin-top: 8px;
   color: var(--a600);
 }
-.channels a:hover :global(.arr) {
+.channels > li > a:hover :global(.arr),
+.channelCard:hover :global(.arr) {
   translate: 4px 0;
 }
 /* Same sewn outline as the certificate cards. */
@@ -92,8 +110,10 @@
   transition-property: opacity;
   transition-duration: 250ms;
 }
-.channels a:hover .stitch rect,
-.channels a:focus-visible .stitch rect {
+.channels > li > a:hover .stitch rect,
+.channels > li > a:focus-visible .stitch rect,
+.channelCard:hover .stitch rect,
+.channelCard:focus-within .stitch rect {
   opacity: 0.8;
   animation: sew 1.6s linear infinite;
 }

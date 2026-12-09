@@ -1,4 +1,6 @@
 .utility {
+  position: relative;
+  z-index: 50;
   background: var(--ink);
   color: rgba(255, 255, 255, 0.72);
   font: 500 11px/1 var(--mono);
@@ -6,9 +8,9 @@
 }
 .utility :global(.wrap) {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  height: 36px;
+  height: 42px;
   gap: 24px;
 }
 .utility a:hover {
@@ -16,7 +18,11 @@
 }
 .contact {
   display: flex;
+  align-items: center;
   gap: 28px;
+}
+.social {
+  margin-right: -4px;
 }
 
 .shell {
@@ -150,10 +156,13 @@
 }
 
 @media (max-width: 720px) {
-  .utility .left {
-    display: none;
-  }
   .utility :global(.wrap) {
     justify-content: center;
+  }
+  .contact {
+    gap: 16px;
+  }
+  .contact a:last-child {
+    display: none;
   }
 }
