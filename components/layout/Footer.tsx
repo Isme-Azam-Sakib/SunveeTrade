@@ -74,7 +74,7 @@ export function Footer() {
         </div>
 
         <div className={`wrap ${styles.grid}`}>
-          <div>
+          <div className={styles.intro}>
             <h2 id="cta-title">
               Partner with Sunvee.
               <br />

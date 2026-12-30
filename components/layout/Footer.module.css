@@ -55,7 +55,8 @@
   color: var(--a300);
   letter-spacing: -0.01em;
 }
-.grid p {
+/* Scoped to the intro column so it does not restyle the quote form beside it. */
+.intro p {
   color: rgba(255, 255, 255, 0.7);
   margin: 24px 0 28px;
   max-width: 42ch;
